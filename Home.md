@@ -439,7 +439,7 @@ When the access token expires (after 1 hour), use the refresh token to obtain a 
 ### Endpoint
 
 ```http
-GET /refresh
+POST /refresh
 ```
 
 ### Request Body
@@ -556,7 +556,7 @@ Truth implements **refresh token rotation**:
      │  11. Authenticated! │                     │                      │
      │<────────────────────│                     │                      │
      │        ...later, access token expires...  │                      │
-     │                     │  12. GET /refresh   │                      │
+     │                     │  12. POST /refresh   │                      │
      │                     │     {refresh_token, │                      │
      │                     │      id, secret}    │                      │
      │                     │────────────────────>│                      │
@@ -624,7 +624,7 @@ These are **redirect-based** errors — the browser is redirected with `error` a
 | `500` | `Failed to create access token` | Database persistence error for access token. |
 | `500` | `Failed to create refresh token` | Database persistence error for refresh token. |
 
-### Token Refresh Errors (`GET /refresh`)
+### Token Refresh Errors (`POST /refresh`)
 
 | Status | Error Message | Cause |
 |---|---|---|
